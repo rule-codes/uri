@@ -22,13 +22,15 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/uri-standard", branch: "main")
+        .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main", traits: ["Coder"]),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-3987", branch: "main"),
     ],
     targets: [
         .target(
             name: "URI",
             dependencies: [
-                .product(name: "URI Standard", package: "uri-standard")
+                .product(name: "RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "RFC 3987", package: "ietf-rfc-3987"),
             ]
         ),
         .testTarget(

@@ -1,1 +1,2 @@
-@_exported public import URI_Standard
+@_exported public import RFC_3986
+@_exported public import RFC_3987
