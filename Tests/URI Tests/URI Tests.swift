@@ -25,11 +25,11 @@ extension `URI Tests`.Test.Integration {
 extension `URI Tests`.Test.Integration {
 
     @Test
-    func `URI and IRI name the RFC 3986 and RFC 3987 types`() throws {
+    func `URI names the RFC 3986 type, and the RFC 3987 IRI comes with it`() throws {
         let uri: URI = try URI("https://example.com/path")
         #expect(uri.scheme?.value == "https")
 
-        let iri: IRI = IRI("https://example.com/寿司")
+        let iri: IETF.RFC.`3987`.IRI = IETF.RFC.`3987`.IRI("https://example.com/寿司")
         #expect(iri.value.contains("example.com"))
     }
 }
