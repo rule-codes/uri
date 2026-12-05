@@ -29,8 +29,8 @@ let package = Package(
         .target(
             name: "URI",
             dependencies: [
-                .product(name: "RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "RFC 3987", package: "ietf-rfc-3987"),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
             ]
         ),
         .testTarget(

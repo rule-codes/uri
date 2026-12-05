@@ -1,5 +1,5 @@
-public import RFC_3986
-public import RFC_3987
+public import IETF_RFC_3986
+public import IETF_RFC_3987
 
 public typealias URI = IETF.RFC.`3986`.URI
 

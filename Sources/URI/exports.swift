@@ -1,2 +1,2 @@
-@_exported public import RFC_3986
-@_exported public import RFC_3987
+@_exported public import IETF_RFC_3986
+@_exported public import IETF_RFC_3987
