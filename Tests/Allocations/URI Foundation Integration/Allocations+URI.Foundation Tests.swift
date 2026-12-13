@@ -6,19 +6,22 @@
     import URI_Foundation_Integration
 
     extension Allocations {
-        // SAFETY: Set once from a literal that parses, and never mutated.
-        static let uri = try! URI("https://example.com/a/b?c=d#e")
+        static func uri() throws(IETF.RFC.`3986`.Error) -> URI {
+            try URI("https://example.com/a/b?c=d#e")
+        }
         static let url = URL(string: "https://example.com/a/b?c=d#e")!
         static let components = URLComponents(string: "https://example.com/a/b?c=d#e")!
 
         @Test
-        func `URL.init(_:)`() {
-            Self.record("URL.init(_:)", expected: 1) { do throws(URI.Foundation.Error) { Benchmark.consume(try URL(Self.uri)) } catch {} }
+        func `URL.init(_:)`() throws {
+            let uri = try Self.uri()
+            Self.record("URL.init(_:)", expected: 1) { do throws(URI.Foundation.Error) { Benchmark.consume(try URL(uri)) } catch {} }
         }
 
         @Test
-        func `URL.init(roundTripping:)`() {
-            Self.record("URL.init(roundTripping:)", expected: 1) { do throws(URI.Foundation.Error) { Benchmark.consume(try URL(roundTripping: Self.uri)) } catch {} }
+        func `URL.init(roundTripping:)`() throws {
+            let uri = try Self.uri()
+            Self.record("URL.init(roundTripping:)", expected: 1) { do throws(URI.Foundation.Error) { Benchmark.consume(try URL(roundTripping: uri)) } catch {} }
         }
 
         @Test
@@ -27,14 +30,16 @@
         }
 
         @Test
-        func `URLComponents.init(_:)`() {
-            Self.record("URLComponents.init(_:)", expected: 1) { do throws(URI.Foundation.Error) { Benchmark.consume(try URLComponents(Self.uri)) } catch {} }
+        func `URLComponents.init(_:)`() throws {
+            let uri = try Self.uri()
+            Self.record("URLComponents.init(_:)", expected: 1) { do throws(URI.Foundation.Error) { Benchmark.consume(try URLComponents(uri)) } catch {} }
         }
 
         @Test
-        func `URLComponents.init(roundTripping:)`() {
+        func `URLComponents.init(roundTripping:)`() throws {
+            let uri = try Self.uri()
             Self.record("URLComponents.init(roundTripping:)", expected: 1) {
-                do throws(URI.Foundation.Error) { Benchmark.consume(try URLComponents(roundTripping: Self.uri)) } catch {}
+                do throws(URI.Foundation.Error) { Benchmark.consume(try URLComponents(roundTripping: uri)) } catch {}
             }
         }
 
