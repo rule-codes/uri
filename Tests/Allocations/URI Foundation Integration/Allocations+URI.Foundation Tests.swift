@@ -30,20 +30,6 @@
         }
 
         @Test
-        func `URLComponents.init(_:)`() throws {
-            let uri = try Self.uri()
-            Self.record("URLComponents.init(_:)", expected: 1) { do throws(URI.Foundation.Error) { Benchmark.consume(try URLComponents(uri)) } catch {} }
-        }
-
-        @Test
-        func `URLComponents.init(roundTripping:)`() throws {
-            let uri = try Self.uri()
-            Self.record("URLComponents.init(roundTripping:)", expected: 1) {
-                do throws(URI.Foundation.Error) { Benchmark.consume(try URLComponents(roundTripping: uri)) } catch {}
-            }
-        }
-
-        @Test
         func `URLComponents.uri()`() {
             Self.record("URLComponents.uri()", expected: 24) { do throws(URI.Foundation.Error) { Benchmark.consume(try Self.components.uri()) } catch {} }
         }

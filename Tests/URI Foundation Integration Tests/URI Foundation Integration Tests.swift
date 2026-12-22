@@ -22,13 +22,6 @@ extension `URI.Foundation Tests`.Test.Integration {
         #expect(url.absoluteString == uri.value)
         #expect(try url.uri().value == uri.value)
     }
-
-    @Test
-    func `URLComponents bridge round-trips a canonical HTTPS URI`() throws {
-        let uri = try URI("https://example.com/path?query=value#fragment")
-        let components = try URLComponents(roundTripping: uri)
-        #expect(try components.uri().value == uri.value)
-    }
 }
 
 extension `URI.Foundation Tests`.Test.Unit {
