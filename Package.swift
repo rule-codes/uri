@@ -15,41 +15,22 @@ let package = Package(
         .library(
             name: "URI",
             targets: ["URI"]
-        ),
-        .library(
-            name: "URI Foundation Integration",
-            targets: ["URI Foundation Integration"]
-        ),
+        )
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main", traits: ["Coder"]),
-        .package(url: "https://github.com/rule-codes/ietf-rfc-3987", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main", traits: ["Coder"])
     ],
     targets: [
         .target(
             name: "URI",
             dependencies: [
-                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986")
             ]
         ),
         .testTarget(
             name: "URI Tests",
             dependencies: [
                 .target(name: "URI")
-            ]
-        ),
-        .target(
-            name: "URI Foundation Integration",
-            dependencies: [
-                .target(name: "URI")
-            ]
-        ),
-        .testTarget(
-            name: "URI Foundation Integration Tests",
-            dependencies: [
-                .target(name: "URI"),
-                .target(name: "URI Foundation Integration"),
             ]
         ),
     ],

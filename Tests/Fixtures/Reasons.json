@@ -1,9 +1,0 @@
-[
-  {
-    "place": "Sources/URI Foundation Integration/URL.swift init unseen",
-    "digest": "70fd16ef21a5c69e-2dbc898b6f695fbf",
-    "claim": "safe",
-    "reason": "URL(string:) takes every String and returns nil for one it cannot read, which the guard of this same line answers with an error. The value handed over is `uri.value`, a String of any content.",
-    "writer": 9666
-  }
-]
